@@ -1,0 +1,46 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"type": "java",
+			"name": "Run CRSS (offline)",
+			"request": "launch",
+			"console": "integratedTerminal",
+			"mainClass": "com.spas.crss.Main",
+			"classPaths": [
+				"${workspaceFolder}\\CRSS\\target\\classes"
+			],
+			"cwd": "${workspaceFolder}\\CRSS",
+			"env": {
+				"CRSS_DB_USER": "",
+				"CRSS_DB_PASSWORD": ""
+			},
+			"preLaunchTask": "Compile CRSS (local JDK)"
+		},
+		{
+			"type": "java",
+			"name": "Run CRSS (MySQL)",
+			"request": "launch",
+			"console": "integratedTerminal",
+			"mainClass": "com.spas.crss.Main",
+			"classPaths": [
+				"${workspaceFolder}\\CRSS\\target\\classes",
+				"${env:CRSS_JDBC_JAR}"
+			],
+			"cwd": "${workspaceFolder}\\CRSS",
+			"env": {
+				"CRSS_DB_USER": "root",
+				"CRSS_DB_PASSWORD": "${input:crssDbPassword}"
+			},
+			"preLaunchTask": "Compile CRSS (local JDK)"
+		}
+	],
+	"inputs": [
+		{
+			"id": "crssDbPassword",
+			"type": "promptString",
+			"description": "MySQL password for the CRSS database user",
+			"password": true
+		}
+	]
+}
