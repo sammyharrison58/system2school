@@ -10,7 +10,7 @@
 				"-ExecutionPolicy",
 				"Bypass",
 				"-Command",
-				"Set-Location 'CRSS'; $sources = Get-ChildItem -Path 'src\\main\\java' -Filter '*.java' -Recurse | ForEach-Object { $_.FullName }; New-Item -ItemType Directory -Force -Path 'target\\classes' | Out-Null; javac --release 17 -d 'target\\classes' $sources; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }"
+				"if ([string]::IsNullOrWhiteSpace($env:JAVA_HOME)) { Write-Error 'JAVA_HOME is not set.'; exit 1 }; Set-Location 'CRSS'; $sources = Get-ChildItem -Path 'src\\main\\java' -Filter '*.java' -Recurse | ForEach-Object { $_.FullName }; New-Item -ItemType Directory -Force -Path 'target\\classes' | Out-Null; & (Join-Path $env:JAVA_HOME 'bin\\javac.exe') --release 25 -d 'target\\classes' $sources; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }"
 			],
 			"problemMatcher": [],
 			"group": "build"
@@ -24,7 +24,7 @@
 				"-ExecutionPolicy",
 				"Bypass",
 				"-Command",
-				"Set-Location 'CRSS'; $sources = Get-ChildItem -Path 'src\\main\\java' -Filter '*.java' -Recurse | ForEach-Object { $_.FullName }; New-Item -ItemType Directory -Force -Path 'target\\classes' | Out-Null; javac --release 17 -d 'target\\classes' $sources; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $classpath = 'target\\classes'; if (-not [string]::IsNullOrWhiteSpace($env:CRSS_JDBC_JAR)) { if (-not (Test-Path -LiteralPath $env:CRSS_JDBC_JAR)) { Write-Error 'CRSS_JDBC_JAR does not point to an existing MySQL Connector/J jar.'; exit 1 }; $classpath += ';' + $env:CRSS_JDBC_JAR }; java -cp $classpath com.spas.crss.Main"
+				"if ([string]::IsNullOrWhiteSpace($env:JAVA_HOME)) { Write-Error 'JAVA_HOME is not set.'; exit 1 }; Set-Location 'CRSS'; $sources = Get-ChildItem -Path 'src\\main\\java' -Filter '*.java' -Recurse | ForEach-Object { $_.FullName }; New-Item -ItemType Directory -Force -Path 'target\\classes' | Out-Null; & (Join-Path $env:JAVA_HOME 'bin\\javac.exe') --release 25 -d 'target\\classes' $sources; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $classpath = 'target\\classes'; if (-not [string]::IsNullOrWhiteSpace($env:CRSS_JDBC_JAR)) { if (-not (Test-Path -LiteralPath $env:CRSS_JDBC_JAR)) { Write-Error 'CRSS_JDBC_JAR does not point to an existing MySQL Connector/J jar.'; exit 1 }; $classpath += ';' + $env:CRSS_JDBC_JAR }; & (Join-Path $env:JAVA_HOME 'bin\\java.exe') -cp $classpath com.spas.crss.Main"
 			],
 			"isBackground": true,
 			"problemMatcher": [],

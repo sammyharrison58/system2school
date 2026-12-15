@@ -37,10 +37,10 @@ instructions, MySQL/SQLTools setup, and troubleshooting.
 - Credit load within CoD-defined min/max (DR-05)
 
 ## Requirements
-- **Java 17** or later
+- **Java 25**
 - A desktop environment capable of displaying Swing windows
 - **Optional:** MySQL Server with an existing database named `crss` for persistent storage
-- Maven 3.6+ (for building the executable JAR)
+- Maven 3.9+ (for building the executable JAR)
 - MySQL Connector/J for MySQL-backed storage (resolved by Maven from `pom.xml`)
 
 ## MySQL Setup
@@ -108,7 +108,7 @@ offline mode, neither the jar nor the database environment variables are require
 Set-Location .\CRSS
 New-Item -ItemType Directory -Force .\out | Out-Null
 $sources = Get-ChildItem -Recurse .\src\main\java -Filter *.java | ForEach-Object { $_.FullName }
-javac --release 17 -d .\out $sources
+javac --release 25 -d .\out $sources
 $classpath = ".\out"
 if ($env:CRSS_JDBC_JAR) { $classpath += ";$env:CRSS_JDBC_JAR" }
 java -cp $classpath com.spas.crss.Main

@@ -66,7 +66,7 @@ overlapping room bookings and lecturer assignments.
 This is the recommended way to start the GUI when Maven artifacts or a MySQL server are
 not available.
 
-1. Install a JDK 17 or later and the VS Code **Extension Pack for Java**.
+1. Install a JDK 25 and the VS Code **Extension Pack for Java**.
 2. Open the workspace root, `F:\vscode projects\CRSS`.
 3. In **Run and Debug**, select **Run CRSS (offline)** and press `F5`.
 4. The `Compile CRSS (local JDK)` task compiles the source into `CRSS\target\classes`.
@@ -77,7 +77,7 @@ Equivalent PowerShell commands from the workspace root:
 Set-Location .\CRSS
 $sources = Get-ChildItem .\src\main\java -Recurse -Filter *.java | ForEach-Object { $_.FullName }
 New-Item -ItemType Directory -Force .\target\classes | Out-Null
-javac --release 17 -d .\target\classes $sources
+javac --release 25 -d .\target\classes $sources
 java -cp .\target\classes com.spas.crss.Main
 ```
 
@@ -135,7 +135,7 @@ Then compile and run with the jar on the classpath:
 Set-Location .\CRSS
 $sources = Get-ChildItem .\src\main\java -Recurse -Filter *.java | ForEach-Object { $_.FullName }
 New-Item -ItemType Directory -Force .\target\classes | Out-Null
-javac --release 17 -d .\target\classes $sources
+javac --release 25 -d .\target\classes $sources
 java -cp ".\target\classes;$env:CRSS_JDBC_JAR" com.spas.crss.Main
 ```
 
@@ -147,7 +147,7 @@ are separate from the SQLTools profile and should not be committed to project fi
 ### Maven reports HTTP 403 or missing artifacts
 
 The current workspace diagnostics reported HTTP 403 from Maven Central while resolving
-`mysql-connector-j:9.2.0` and `maven-compiler-plugin:3.11.0`. This is a repository access
+`mysql-connector-j:9.2.0` and `maven-compiler-plugin:3.14.1`. This is a repository access
 or dependency-resolution problem, not a Java source compilation error. The source files
 can be compiled with the local JDK using the commands in section 3.
 
@@ -190,6 +190,6 @@ folder. Run **Compile CRSS (local JDK)** and confirm
 
 ## 6. Build status in this workspace
 
-The Java sources have been validated with `javac --release 17`. The remaining reported
+The Java sources have been validated with `javac --release 25`. The remaining reported
 IDE diagnostics concern Maven dependency and plugin downloads returning HTTP 403. The
 JDK-based launch avoids those Maven downloads for local startup.
